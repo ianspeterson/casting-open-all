@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>Casting roles to submit</title>
+<style>body{font-family:-apple-system,Helvetica,Arial,sans-serif;max-width:640px;margin:32px auto;padding:0 16px;color:#111}
+button{background:#1a56db;color:#fff;border:0;padding:14px 22px;border-radius:8px;font-size:16px;font-weight:600;cursor:pointer}
+li{margin:6px 0}a{color:#1a56db}#msg{color:#8a6d00;margin-top:12px}</style></head>
+<body><h2 id="title"></h2><button id="go"></button><div id="msg"></div><ol id="list"></ol>
+<script>
+var ids = (new URLSearchParams(location.search).get("r") || "").split(",")
+  .filter(function (x) { return /^\d+\.\d+$/.test(x); }).slice(0, 100);
+var urls = ids.map(function (x) { var p = x.split("."); return "https://app.castingnetworks.com/talent/project/" + p[0] + "/role/" + p[1]; });
+var b = document.getElementById("go"), l = document.getElementById("list");
+document.getElementById("title").textContent = urls.length ? urls.length + " role" + (urls.length === 1 ? "" : "s") + " to submit" : "No roles in this link.";
+b.textContent = "Open all " + urls.length + " in new tabs"; if (!urls.length) b.style.display = "none";
+urls.forEach(function (u, i) { var li = document.createElement("li"), a = document.createElement("a");
+  a.href = u; a.target = "_blank"; a.rel = "noopener"; a.textContent = "Role " + (i + 1); li.appendChild(a); l.appendChild(li); });
+b.onclick = function () { var blocked = 0; urls.forEach(function (u) { if (!window.open(u, "_blank")) blocked++; });
+  document.getElementById("msg").textContent = blocked ? "Chrome blocked " + blocked + " tab(s). Click the blocked pop-up icon in the address bar, choose Always allow, then click the button again." : "Opened " + urls.length + " tab(s)."; };
+</script></body></html>
